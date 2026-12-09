@@ -1,0 +1,20 @@
+{
+  "name": "LLM Council",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "lts" }
+  },
+  "secrets": {
+    "OPENROUTER_API_KEY": {
+      "description": "OpenRouter API key (sk-or-v1-...)",
+      "documentationUrl": "https://openrouter.ai/keys"
+    }
+  },
+  "postCreateCommand": "pip install --user uv && uv sync && cd frontend && npm install",
+  "postAttachCommand": "bash ./start.sh",
+  "forwardPorts": [5173],
+  "portsAttributes": {
+    "5173": { "label": "LLM Council", "onAutoForward": "openBrowser" },
+    "8001": { "label": "Backend API", "onAutoForward": "silent" }
+  }
+}
